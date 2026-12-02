@@ -6,8 +6,8 @@
   (-> (slurp (io/resource (str year "/day" day (when test "_test"))))
       (str/split #"\n")))
 
-(defn get-table-input [day]
-  (->> (-> (slurp (io/resource day))
+(defn get-table-input [year day & [test]]
+  (->> (-> (slurp (io/resource (str year "/day" day (when test "_test"))))
            (clojure.string/split #"\n"))
        (mapv #(clojure.string/split % #"\r"))))
 
