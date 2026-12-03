@@ -11,8 +11,8 @@
            (clojure.string/split #"\n"))
        (mapv #(clojure.string/split % #"\r"))))
 
-(defn get-map-input [day]
-  (->> (-> (slurp (io/resource day))
+(defn get-map-input [year day & [test]]
+  (->> (-> (slurp (io/resource (str year "/day" day (when test "_test"))))
            (clojure.string/split #"\n"))
        (mapv
          #(->> (clojure.string/split % #"\r")
